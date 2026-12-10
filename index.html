@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="description" content="G0815: Crucible Abacus — Slide-driven molten-slag abacus action game across three progressive foundry levels." />
+  <title>G0815: Crucible Abacus</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/design-system.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/game.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- Ambient Foundry Backdrop -->
+    <div class="foundry-backdrop" aria-hidden="true">
+      <div class="foundry-glow foundry-glow--top"></div>
+      <div class="foundry-glow foundry-glow--bottom"></div>
+      <div class="foundry-grid"></div>
+    </div>
+
+    <!-- Toast Notification Region -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- ==================== SCREEN 1: MAIN MENU ==================== -->
+    <section id="screen-menu" class="screen screen--active" aria-labelledby="menu-title">
+      <div class="menu-container">
+        <header class="menu-hero">
+          <div class="emblem-badge" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
+              <circle cx="32" cy="32" r="28" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 4" />
+              <rect x="14" y="16" width="36" height="32" rx="4" stroke="#fbbf24" stroke-width="2.5" fill="#1c202a" />
+              <line x1="24" y1="16" y2="48" x2="24" stroke="#94a3b8" stroke-width="2" />
+              <line x1="32" y1="16" y2="48" x2="32" stroke="#94a3b8" stroke-width="2" />
+              <line x1="40" y1="16" y2="48" x2="40" stroke="#94a3b8" stroke-width="2" />
+              <line x1="14" y1="32" x2="50" y2="32" stroke="#f59e0b" stroke-width="2.5" />
+              <circle cx="24" cy="24" r="4" fill="#fbbf24" />
+              <circle cx="32" cy="40" r="4" fill="#ea580c" />
+              <circle cx="40" cy="24" r="4" fill="#10b981" />
+            </svg>
+          </div>
+          <p class="eyebrow-tag">FOUNDRY SMELTING HALLS • G0815</p>
+          <h1 id="menu-title" class="game-title">Crucible Abacus</h1>
+          <p class="game-subtitle">
+            Slide molten bead counters to balance cast-iron ledger sums before the clamps lock —
+            master coupled puzzle gears and dodge cooling slag crusts.
+          </p>
+        </header>
+
+        <div class="menu-grid">
+          <nav class="menu-actions card" aria-label="Main Navigation">
+            <button type="button" id="btn-play-continue" class="btn btn--primary btn--lg btn--full">
+              <span class="btn-icon" aria-hidden="true">&#9654;</span>
+              <span id="play-continue-label">Start Level 1</span>
+            </button>
+            <button type="button" id="btn-open-levels" class="btn btn--secondary btn--lg btn--full">
+              <span class="btn-icon" aria-hidden="true">&#9783;</span>
+              <span>Select Level</span>
+            </button>
+            <button type="button" id="btn-open-intro" class="btn btn--ghost btn--full">
+              <span class="btn-icon" aria-hidden="true">&#9874;</span>
+              <span>Foundry Briefing</span>
+            </button>
+            <button type="button" id="btn-open-instructions" class="btn btn--ghost btn--full">
+              <span class="btn-icon" aria-hidden="true">&#63;</span>
+              <span>How to Play &amp; Controls</span>
+            </button>
+            <div class="menu-utility-row">
+              <button type="button" id="btn-menu-mute" class="btn btn--outline btn--sm" aria-pressed="false">
+                <span aria-hidden="true">&#128266;</span>
+                <span id="menu-mute-label">Sound: On</span>
+              </button>
+              <button type="button" id="btn-menu-reset" class="btn btn--outline btn--sm btn--danger-text">
+                <span>Reset Progress</span>
+              </button>
+            </div>
+          </nav>
+
+          <aside class="menu-status card" aria-label="Player Progress Summary">
+            <h2 class="card-heading">Smelter Progress</h2>
+            <div class="stat-list">
+              <div class="stat-item">
+                <span class="stat-label">Unlocked Stage</span>
+                <span class="stat-value" id="menu-unlocked-value">Level 1 / 3</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Completed Stages</span>
+                <span class="stat-value" id="menu-completed-value">0 / 3</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Stars Earned</span>
+                <span class="stat-value stat-value--gold" id="menu-stars-value">0 / 9 &#9733;</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Cumulative Score</span>
+                <span class="stat-value tabular" id="menu-total-score">0</span>
+              </div>
+            </div>
+            <div class="mini-mechanics-note">
+              <strong>Core Loop:</strong>
+              <span>Slide beads above the Smelting Beam to match Target Sums. Align Coupled Puzzle Rings in Levels 2 &amp; 3 while avoiding Cooling Slag Crusts!</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: GAME INTRODUCTION ==================== -->
+    <section id="screen-intro" class="screen" aria-labelledby="intro-title" hidden>
+      <div class="panel-container">
+        <header class="screen-header">
+          <button type="button" class="btn btn--outline btn--sm" data-nav="menu">&larr; Back to Menu</button>
+          <span class="eyebrow-tag">FOUNDRY BRIEFING</span>
+        </header>
+
+        <article class="card intro-card">
+          <h1 id="intro-title" class="section-title">Welcome to the Smelting Halls</h1>
+          <p class="lead-text">
+            In the heart of Foundry Sector G0815, molten metal flows beneath massive brass abacus racks.
+            As Lead Crucible Operator, you must balance every column on the Cast-Iron Ledger before its hydraulic clamps lock shut.
+          </p>
+
+          <div class="pillar-grid">
+            <div class="pillar-box">
+              <div class="pillar-badge pillar-badge--amber">1. Slide-Driven Abacus</div>
+              <h3>Match Every Column Sum</h3>
+              <p>
+                Slide glowing molten beads <strong>above the horizontal Smelting Beam</strong> to add their value to the column total.
+                Slide beads below the beam to subtract them.
+              </p>
+            </div>
+            <div class="pillar-box">
+              <div class="pillar-badge pillar-badge--emerald">2. Coupled Gears &amp; Rings</div>
+              <h3>Master Mechanical Momentum</h3>
+              <p>
+                In deeper halls, meshing gears transfer momentum to <strong>neighboring Puzzle Rings</strong>.
+                Align every ring's golden notch to 12 o'clock via bead slides or the <strong>Gear Clutch</strong>.
+              </p>
+            </div>
+            <div class="pillar-box">
+              <div class="pillar-badge pillar-badge--violet">3. Cooling Slag Crusts</div>
+              <h3>Dodge &amp; Chip Hazards</h3>
+              <p>
+                Watch for red thermal telegraphs! Steer your <strong>Tongs Carriage</strong> clear of falling and sweeping slag crusts,
+                and click or strike encrusted beads to shatter hardened slag.
+              </p>
+            </div>
+          </div>
+
+          <div class="intro-footer">
+            <button type="button" id="btn-intro-start" class="btn btn--primary btn--lg">Enter Level 1 &rarr;</button>
+            <button type="button" class="btn btn--secondary" data-nav="levels">Browse All 3 Levels</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: LEVEL SELECTION ==================== -->
+    <section id="screen-levels" class="screen" aria-labelledby="levels-title" hidden>
+      <div class="panel-container">
+        <header class="screen-header">
+          <button type="button" class="btn btn--outline btn--sm" data-nav="menu">&larr; Back to Menu</button>
+          <div class="header-titles">
+            <span class="eyebrow-tag">CAMPAIGN STAGES</span>
+            <h1 id="levels-title" class="section-title">Select Smelting Hall</h1>
+          </div>
+          <div class="header-progress-pill" id="levels-summary-pill">0 / 3 Complete</div>
+        </header>
+
+        <div id="levels-grid" class="levels-grid" role="list">
+          <!-- Populated dynamically by js/ui.js -->
+        </div>
+
+        <footer class="levels-footer-note card">
+          <p>
+            <strong>Progression Rule:</strong> Complete each stage to unlock the next smelting hall.
+            Replay any unlocked stage anytime to improve your star rating and high score.
+          </p>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 4: INSTRUCTIONS & HELP ==================== -->
+    <section id="screen-instructions" class="screen" aria-labelledby="instructions-title" hidden>
+      <div class="panel-container">
+        <header class="screen-header">
+          <button type="button" id="btn-instructions-back" class="btn btn--outline btn--sm">&larr; Back</button>
+          <div class="header-titles">
+            <span class="eyebrow-tag">OPERATOR MANUAL</span>
+            <h1 id="instructions-title" class="section-title">How to Play &amp; Controls</h1>
+          </div>
+        </header>
+
+        <div class="instructions-grid">
+          <article class="card">
+            <h2 class="card-heading">Objective &amp; Victory</h2>
+            <ul class="manual-list">
+              <li><strong>Balance Column Sums:</strong> Every column shows a <em>Target</em> at the top. Slide beads <strong>above</strong> the glowing Smelting Beam so the column's <em>Sum</em> equals its Target.</li>
+              <li><strong>Align Puzzle Rings (Levels 2–3):</strong> Each column has a rotating Puzzle Ring. Align all rings to the top <strong>12 o'clock Golden Notch</strong> along with matching column sums to seal the Ledger Wave!</li>
+              <li><strong>Beat the Ledger Lock:</strong> Seal all required waves before the countdown bar closes, and keep your <strong>Crucible Integrity</strong> above 0%.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h2 class="card-heading">Hazards &amp; Gear Mechanics</h2>
+            <ul class="manual-list">
+              <li><strong>Falling &amp; Sweeping Slag Crusts:</strong> Glowing crimson warning zones telegraph incoming slag. Move your <strong>Tongs Carriage</strong> out of the impact path to avoid Integrity damage.</li>
+              <li><strong>Encrusted Beads:</strong> If slag lands on a bead, a dark violet crust locks it. <strong>Click/tap the crust</strong> or press <kbd>F</kbd> / <kbd>Shift</kbd> on that column to shatter it.</li>
+              <li><strong>Coupled Gear Momentum:</strong> Sliding beads spins meshing gears between columns, rotating neighboring Puzzle Rings. Click a gear directly or press <kbd>Q</kbd> / <kbd>E</kbd> to pulse the <strong>Gear Clutch</strong> and fine-tune ring alignment!</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h2 class="card-heading">Mouse, Touch &amp; Keyboard</h2>
+            <div class="controls-table">
+              <div class="control-row">
+                <span class="control-keys">Click / Drag Bead</span>
+                <span>Slide bead across the Smelting Beam</span>
+              </div>
+              <div class="control-row">
+                <span class="control-keys">Click Slag Crust</span>
+                <span>Shatter crust locking a bead</span>
+              </div>
+              <div class="control-row">
+                <span class="control-keys">Click Coupled Gear</span>
+                <span>Pulse Gear Clutch to rotate Puzzle Ring</span>
+              </div>
+              <div class="control-row">
+                <span class="control-keys"><kbd>A</kbd><kbd>D</kbd> or <kbd>&larr;</kbd><kbd>&rarr;</kbd></span>
+                <span>Move Tongs Carriage &amp; dodge slag</span>
+              </div>
+              <div class="control-row">
+                <span class="control-keys"><kbd>W</kbd><kbd>S</kbd> or <kbd>&uarr;</kbd><kbd>&darr;</kbd></span>
+                <span>Select bead on current column</span>
+              </div>
+              <div class="control-row">
+                <span class="control-keys"><kbd>Space</kbd> / <kbd>Enter</kbd></span>
+                <span>Slide selected bead up/down</span>
+              </div>
+              <div class="control-row">
+                <span class="control-keys"><kbd>F</kbd> / <kbd>Shift</kbd></span>
+                <span>Chip slag crust on current column</span>
+              </div>
+              <div class="control-row">
+                <span class="control-keys"><kbd>Q</kbd> / <kbd>E</kbd></span>
+                <span>Clutch-rotate current / neighbor ring</span>
+              </div>
+              <div class="control-row">
+                <span class="control-keys"><kbd>1</kbd>–<kbd>5</kbd></span>
+                <span>Jump Tongs directly to Column 1–5</span>
+              </div>
+              <div class="control-row">
+                <span class="control-keys"><kbd>P</kbd> / <kbd>Esc</kbd></span>
+                <span>Pause or Resume game</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 5: GAMEPLAY SCREEN ==================== -->
+    <section id="screen-game" class="screen screen--game" aria-label="Gameplay Arena" hidden>
+      <!-- Top HUD -->
+      <header class="hud-bar">
+        <div class="hud-group hud-group--left">
+          <div class="hud-badge">
+            <span class="hud-label">STAGE</span>
+            <strong id="hud-level-name" class="hud-value">L1: Starter Hall</strong>
+          </div>
+          <div class="hud-badge">
+            <span class="hud-label">WAVE</span>
+            <strong id="hud-wave" class="hud-value tabular">1 / 2</strong>
+          </div>
+          <div class="hud-badge">
+            <span class="hud-label">SCORE</span>
+            <strong id="hud-score" class="hud-value hud-value--gold tabular">0</strong>
+          </div>
+          <div class="hud-badge hud-badge--combo" id="hud-combo-badge" hidden>
+            <span class="hud-label">STREAK</span>
+            <strong id="hud-combo" class="hud-value tabular">x1.0</strong>
+          </div>
+        </div>
+
+        <div class="hud-group hud-group--center">
+          <div class="meter-box meter-box--timer">
+            <div class="meter-header">
+              <span>LEDGER LOCK</span>
+              <strong id="hud-timer-text" class="tabular">65.0s</strong>
+            </div>
+            <div class="meter-track" role="progressbar" aria-label="Ledger Lock Countdown" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+              <div id="hud-timer-fill" class="meter-fill meter-fill--amber"></div>
+            </div>
+          </div>
+
+          <div class="meter-box meter-box--integrity">
+            <div class="meter-header">
+              <span>INTEGRITY</span>
+              <strong id="hud-integrity-text" class="tabular">100%</strong>
+            </div>
+            <div class="meter-track" role="progressbar" aria-label="Crucible Integrity" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+              <div id="hud-integrity-fill" class="meter-fill meter-fill--emerald"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-group hud-group--right">
+          <button type="button" id="btn-hud-help" class="btn btn--icon" title="How to Play" aria-label="How to Play">?</button>
+          <button type="button" id="btn-hud-mute" class="btn btn--icon" title="Toggle Sound" aria-label="Toggle Sound" aria-pressed="false">&#128266;</button>
+          <button type="button" id="btn-hud-restart" class="btn btn--outline btn--sm" title="Restart Level">Restart</button>
+          <button type="button" id="btn-hud-pause" class="btn btn--secondary btn--sm" title="Pause (P / Esc)">Pause</button>
+        </div>
+      </header>
+
+      <!-- Live Objective / Hint Banner -->
+      <div class="status-strip" role="status" aria-live="polite">
+        <span class="status-dot" id="hud-status-dot" aria-hidden="true"></span>
+        <span id="hud-objective-text">Slide beads above the glowing beam to match every Target Sum.</span>
+        <span class="status-columns-pill tabular" id="hud-balanced-count">Balanced: 0 / 3</span>
+      </div>
+
+      <!-- Canvas Crucible Frame -->
+      <main class="canvas-stage-wrapper">
+        <div class="canvas-frame" id="canvas-frame">
+          <canvas id="game-canvas" width="960" height="580" tabindex="0" aria-label="Crucible Abacus Game Canvas"></canvas>
+        </div>
+      </main>
+
+      <!-- Touch & Quick-Action Bar (Always usable on mobile/tablet & accessible on desktop) -->
+      <footer class="touch-controls" aria-label="Quick Action Controls">
+        <div class="touch-group">
+          <button type="button" id="ctrl-left" class="btn btn--control" aria-label="Move Tongs Left">&larr; Col</button>
+          <button type="button" id="ctrl-right" class="btn btn--control" aria-label="Move Tongs Right">Col &rarr;</button>
+          <button type="button" id="ctrl-up" class="btn btn--control" aria-label="Select Bead Up">&uarr; Bead</button>
+          <button type="button" id="ctrl-down" class="btn btn--control" aria-label="Select Bead Down">&darr; Bead</button>
+        </div>
+        <div class="touch-group">
+          <button type="button" id="ctrl-slide" class="btn btn--primary btn--control">Slide (Space)</button>
+          <button type="button" id="ctrl-chip" class="btn btn--secondary btn--control">Chip Crust (F)</button>
+          <button type="button" id="ctrl-clutch" class="btn btn--outline btn--control">Gear Clutch (E)</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== MODAL OVERLAY LAYER ==================== -->
+    <div id="overlay-layer" class="overlay-layer" hidden>
+      <!-- PAUSE MODAL -->
+      <div id="modal-pause" class="modal-card card" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+        <span class="eyebrow-tag">SMELTING PAUSED</span>
+        <h2 id="pause-title" class="modal-title">Foundry Operations Halted</h2>
+        <p class="modal-desc" id="pause-level-info">Level 1 • Wave 1 of 2</p>
+        <div class="modal-actions">
+          <button type="button" id="btn-pause-resume" class="btn btn--primary btn--lg btn--full">Resume Game</button>
+          <button type="button" id="btn-pause-restart" class="btn btn--secondary btn--full">Restart Level</button>
+          <button type="button" id="btn-pause-help" class="btn btn--ghost btn--full">How to Play</button>
+          <button type="button" id="btn-pause-levels" class="btn btn--ghost btn--full">Level Select</button>
+          <button type="button" id="btn-pause-menu" class="btn btn--outline btn--full">Main Menu</button>
+        </div>
+      </div>
+
+      <!-- LEVEL COMPLETE MODAL -->
+      <div id="modal-complete" class="modal-card card" role="dialog" aria-modal="true" aria-labelledby="complete-title" hidden>
+        <span class="eyebrow-tag eyebrow-tag--success">LEDGER SEALED</span>
+        <h2 id="complete-title" class="modal-title">Level Complete!</h2>
+        <div id="complete-stars" class="stars-display" aria-label="Stars Earned">&#9733;&#9733;&#9733;</div>
+        <p id="complete-unlock-banner" class="unlock-banner" hidden>New Stage Unlocked!</p>
+        <div class="breakdown-box" id="complete-breakdown">
+          <div class="breakdown-row"><span>Waves Sealed</span><strong id="comp-waves" class="tabular">2 / 2</strong></div>
+          <div class="breakdown-row"><span>Remaining Integrity</span><strong id="comp-integrity" class="tabular">100%</strong></div>
+          <div class="breakdown-row"><span>Total Stage Score</span><strong id="comp-score" class="tabular text-gold">0</strong></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="btn-complete-next" class="btn btn--primary btn--lg btn--full">Continue to Next Level &rarr;</button>
+          <button type="button" id="btn-complete-replay" class="btn btn--secondary btn--full">Replay Level</button>
+          <button type="button" id="btn-complete-levels" class="btn btn--ghost btn--full">Level Select</button>
+          <button type="button" id="btn-complete-menu" class="btn btn--outline btn--full">Main Menu</button>
+        </div>
+      </div>
+
+      <!-- GAME OVER MODAL -->
+      <div id="modal-gameover" class="modal-card card" role="dialog" aria-modal="true" aria-labelledby="gameover-title" hidden>
+        <span class="eyebrow-tag eyebrow-tag--danger" id="gameover-tag">SMELT FAILED</span>
+        <h2 id="gameover-title" class="modal-title">Ledger Locked!</h2>
+        <p class="modal-desc" id="gameover-reason">The hydraulic clamps locked before every column was balanced.</p>
+        <div class="breakdown-box">
+          <div class="breakdown-row"><span>Stage</span><strong id="go-level">Level 1</strong></div>
+          <div class="breakdown-row"><span>Wave Reached</span><strong id="go-wave" class="tabular">1 / 2</strong></div>
+          <div class="breakdown-row"><span>Score</span><strong id="go-score" class="tabular">0</strong></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="btn-gameover-retry" class="btn btn--primary btn--lg btn--full">Retry Level</button>
+          <button type="button" id="btn-gameover-levels" class="btn btn--secondary btn--full">Level Select</button>
+          <button type="button" id="btn-gameover-menu" class="btn btn--outline btn--full">Main Menu</button>
+        </div>
+      </div>
+
+      <!-- FINAL VICTORY MODAL -->
+      <div id="modal-victory" class="modal-card card modal-card--wide" role="dialog" aria-modal="true" aria-labelledby="victory-title" hidden>
+        <div class="victory-crest" aria-hidden="true">&#9813;</div>
+        <span class="eyebrow-tag eyebrow-tag--success">MASTER OF THE FOUNDRY</span>
+        <h2 id="victory-title" class="modal-title">Crucible Abacus Conquered!</h2>
+        <p class="modal-desc">
+          Every ledger across all three smelting halls has been balanced and sealed under pressure!
+        </p>
+        <div class="breakdown-box">
+          <div class="breakdown-row"><span>Final Stage Score</span><strong id="vic-stage-score" class="tabular">0</strong></div>
+          <div class="breakdown-row"><span>Campaign Stars</span><strong id="vic-total-stars" class="tabular text-gold">0 / 9 &#9733;</strong></div>
+          <div class="breakdown-row"><span>Total Career Score</span><strong id="vic-total-score" class="tabular text-gold">0</strong></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="btn-victory-replay3" class="btn btn--primary btn--lg btn--full">Replay Level 3</button>
+          <button type="button" id="btn-victory-levels" class="btn btn--secondary btn--full">Level Select</button>
+          <button type="button" id="btn-victory-menu" class="btn btn--outline btn--full">Return to Main Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modular Vanilla ES6+ Scripts (Compatible with both HTTP and file://) -->
+  <script src="js/state.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

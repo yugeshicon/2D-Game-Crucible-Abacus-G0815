@@ -1,0 +1,246 @@
+/* ==========================================================================
+   G0815: Crucible Abacus — Gameplay HUD, Canvas Arena & Touch Controls
+   ========================================================================== */
+
+.screen--game {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.85rem 1rem 1rem;
+}
+
+/* Top HUD */
+.hud-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.95rem;
+  background: linear-gradient(180deg, rgba(30, 35, 48, 0.96), rgba(20, 24, 34, 0.98));
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.hud-group {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.hud-group--center {
+  flex: 1;
+  min-width: 240px;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.hud-badge {
+  display: flex;
+  flex-direction: column;
+  padding: 0.25rem 0.65rem;
+  background: rgba(12, 14, 19, 0.55);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.hud-badge--combo {
+  border-color: rgba(251, 191, 36, 0.45);
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.hud-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.hud-value {
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.hud-value--gold {
+  color: var(--amber-400);
+}
+
+/* Meter Bars */
+.meter-box {
+  flex: 1;
+  min-width: 130px;
+  max-width: 220px;
+}
+
+.meter-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-bottom: 0.25rem;
+}
+
+.meter-track {
+  height: 10px;
+  width: 100%;
+  background: var(--bg-void);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: var(--radius-pill);
+  transition: width 120ms linear, background-color 200ms ease;
+}
+
+.meter-fill--amber {
+  background: linear-gradient(90deg, var(--copper-500), var(--amber-400));
+}
+
+.meter-fill--danger {
+  background: linear-gradient(90deg, #dc2626, var(--danger-400));
+}
+
+.meter-fill--emerald {
+  background: linear-gradient(90deg, #059669, var(--emerald-400));
+}
+
+/* Objective & Feedback Strip */
+.status-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem 0.9rem;
+  background: rgba(26, 30, 41, 0.9);
+  border: 1px solid var(--border-metallic);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--amber-400);
+  box-shadow: 0 0 10px var(--amber-400);
+  flex-shrink: 0;
+}
+
+.status-dot--ready {
+  background: var(--emerald-400);
+  box-shadow: 0 0 10px var(--emerald-400);
+}
+
+.status-dot--danger {
+  background: var(--danger-400);
+  box-shadow: 0 0 10px var(--danger-400);
+}
+
+#hud-objective-text {
+  flex: 1;
+}
+
+.status-columns-pill {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--amber-400);
+  background: rgba(245, 158, 11, 0.12);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+/* Canvas Viewport */
+.canvas-stage-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.canvas-frame {
+  width: 100%;
+  max-width: 960px;
+  background: #10131a;
+  border: 2px solid #32394a;
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 22px 46px rgba(0, 0, 0, 0.58),
+    inset 0 0 0 1px rgba(251, 191, 36, 0.16);
+  overflow: hidden;
+  position: relative;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 960 / 580;
+  touch-action: none;
+  cursor: pointer;
+}
+
+/* Quick / Touch Controls Bar */
+.touch-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.75rem;
+  background: rgba(26, 30, 41, 0.88);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.touch-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.btn--control {
+  padding: 0.52rem 0.82rem;
+  font-size: 0.83rem;
+  border-radius: var(--radius-sm);
+  min-height: 40px;
+}
+
+@media (max-width: 780px) {
+  .screen--game {
+    padding: 0.55rem 0.6rem 0.85rem;
+  }
+
+  .hud-bar {
+    padding: 0.55rem 0.65rem;
+  }
+
+  .hud-group--center {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .meter-box {
+    max-width: none;
+  }
+
+  .touch-controls {
+    justify-content: center;
+  }
+
+  .btn--control {
+    flex: 1 1 auto;
+  }
+}
